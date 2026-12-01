@@ -1,46 +1,44 @@
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class player2movement : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     public float moveSpeed = 5f;
     public float jumpForce = 7f;
     private Rigidbody2D rb;
-    private bool isGrounded = false;
     private float move;
+    private int jumpCount = 0;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
+        rb = GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.leftArrowKey.isPressed)
-        {
-            transform.position += Vector3.left * moveSpeed * Time.deltaTime;
-        }
-
-        if (Keyboard.current.rightArrowKey.isPressed)
-        {
-            transform.position += Vector3.left * moveSpeed * Time.deltaTime;
-        }
-        move = 0f;
-        if (Keyboard.current.upArrowKey.wasPressedThisFrame && isGrounded)
-        {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-        }
+    }
+    //walk
+    public void OnMove(InputValue input)
+    {
+        move = input.Get<float>();
     }
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(move * moveSpeed, rb.linearVelocity.y);
     }
-    private void OnCollisionEnter2D(Collision2D collision)
+
+    //jump
+    public void OnJump(InputValue input)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        float jumpStatus = input.Get<float>();
+        if (jumpStatus > float.Epsilon)
         {
-            isGrounded = true;
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
     }
+
+
 }
