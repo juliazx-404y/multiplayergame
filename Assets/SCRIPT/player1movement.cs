@@ -21,8 +21,10 @@ public class player1movement : MonoBehaviour
     }
 
     // Update is called once per frame
+    
     void Update()
     {
+        GetComponent<Animator>().SetBool("runing", move != 0);
     }
         //walk
         public void OnMove(InputValue input)
@@ -54,6 +56,7 @@ public class player1movement : MonoBehaviour
                 canPull = false;
                 pullRange.enabled = false;
             }
+
         }
     }
     public void OnPull (InputValue input)

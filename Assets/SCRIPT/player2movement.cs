@@ -19,6 +19,7 @@ public class player2movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        GetComponent<Animator>().SetBool("runing2", move != 0);
     }
     //walk
     public void OnMove(InputValue input)
