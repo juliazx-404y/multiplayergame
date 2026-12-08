@@ -16,22 +16,28 @@ public class camerafollow : MonoBehaviour
     void LateUpdate()
     {
         Vector3 middle = (player1.position + player2.position) / 2f;
-        if(middle.y<-8f)
-        {
-            middle.y = middle.y + 2f;
-        }
-        else
-        {
-            middle.y = middle.y + 4.5f;
-        }
+        //first floor
+        float floorY = -10.95f;
+        //second floor 
+        if (player1.position.y > -5.5f && player2.position.y > -5.5f)
+            floorY = 0f;
+        //third floor
+        if (player1.position.y > -5.3f && player2.position.y > -5.3f)
+            floorY = 10.72f;
+        middle.y = middle.y + 2.5f;
+
+       
         if (middle.x < minX)
             middle.x = minX;
         if (middle.x > maxX)
             middle.x = maxX;
-        if (middle.y < minY)
-            middle.y = minY;
-        if (middle.y > maxY)
-            middle.y = maxY;
+
+        if (middle.y < floorY - 0.5f)
+            middle.y = floorY - 0.5f;
+        if (middle.y >floorY+0.5f)
+            middle.y = floorY + 0.5f;
+        if (middle.y < -10.95f)
+            middle.y = -10.95f;
         transform.position = new Vector3(middle.x, middle.y, transform.position.z);
     }
     void Start()
