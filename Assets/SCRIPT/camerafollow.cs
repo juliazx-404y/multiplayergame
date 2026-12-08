@@ -8,22 +8,28 @@ public class camerafollow : MonoBehaviour
     public float maxX;
     public float minY;
     public float maxY;
-
+    public float floorY = -10.95f;
 
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void LateUpdate()
+
     {
         Vector3 middle = (player1.position + player2.position) / 2f;
         //first floor
         float floorY = -10.95f;
-        //second floor 
-        if (player1.position.y > -5.5f && player2.position.y > -5.5f)
-            floorY = 0f;
-        //third floor
-        if (player1.position.y > -5.3f && player2.position.y > -5.3f)
+       
+        if (player1.position.y > 5.3f && player2.position.y > 5.3f)
+        {
             floorY = 10.72f;
+        }
+
+        if (player1.position.y > -5.3f && player2.position.y > -5.3f && player1.position.y <5.3f && player2.position.y <5.3f)
+        {
+            floorY = 0f;
+        }
+       
         middle.y = middle.y + 2.5f;
 
        
