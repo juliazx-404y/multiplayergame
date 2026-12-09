@@ -1,6 +1,7 @@
 using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class player2movement : MonoBehaviour
 {
@@ -9,11 +10,15 @@ public class player2movement : MonoBehaviour
     private Rigidbody2D rb;
     private float move;
     private int jumpCount = 0;
+    public Rigidbody2D player1;
+    public BoxCollider2D pullRange;
+    public bool canPull = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
         rb = GetComponent<Rigidbody2D>();
+        pullRange.enabled = false;
     }
 
     // Update is called once per frame
@@ -41,5 +46,33 @@ public class player2movement : MonoBehaviour
         }
     }
 
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.attachedRigidbody == player1)
+        {
+            if (canPull == true)
+            {
+                player1.GetComponent<SpriteRenderer>().enabled = false;
+                GetComponent<Animator>().SetTrigger("pull2");
+                canPull = false;
+                pullRange.enabled = false;
+            }
 
+        }
+    }
+    public void OnPull(InputValue input)
+    {
+
+        if (input.isPressed)
+        {
+            canPull = true;
+            pullRange.enabled = true;
+        }
+    }
+    public void FinishPull()
+    {
+        player1.position = rb.position + new Vector2(1.5f, 0f);
+        player1.linearVelocity = Vector2.zero;
+        player1.GetComponent<SpriteRenderer>().enabled = true;
+    }
 }

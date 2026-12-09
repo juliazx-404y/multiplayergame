@@ -12,12 +12,15 @@ public class player1movement : MonoBehaviour
     public Rigidbody2D player2;
     public bool canPull = false;
     public BoxCollider2D pullRange;
+    public BoxCollider2D body1;
+    public BoxCollider2D body2;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
         rb = GetComponent<Rigidbody2D>();
         pullRange.enabled = false;
+        Physics2D.IgnoreCollision(body1, body2);
     }
 
     // Update is called once per frame
@@ -51,21 +54,28 @@ public class player1movement : MonoBehaviour
         {
             if (canPull == true)
             {
-                player2.position = rb.position + new Vector2(1.5f, 0f);
-                player2.linearVelocity = Vector2.zero;
+                player2.GetComponent<SpriteRenderer>().enabled = false;
+                GetComponent<Animator>().SetTrigger("pull");
                 canPull = false;
                 pullRange.enabled = false;
             }
 
         }
     }
-    public void OnPull (InputValue input)
+    public void OnPull(InputValue input)
     {
+
         if (input.isPressed)
         {
             canPull = true;
             pullRange.enabled = true;
         }
     }
+    public void FinishPull()
+    {
+        player2.position = rb.position + new Vector2(1.5f, 0f);
+        player2.linearVelocity = Vector2.zero;
+        player2.GetComponent<SpriteRenderer>().enabled = true;
+    }
+    }
 
-}
