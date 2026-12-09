@@ -46,7 +46,7 @@ public class player2movement : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerStay2D(Collider2D other)
     {
         if (other.attachedRigidbody == player1)
         {
