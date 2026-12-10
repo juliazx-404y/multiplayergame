@@ -30,6 +30,14 @@ public class player2movement : MonoBehaviour
     public void OnMove(InputValue input)
     {
         move = input.Get<float>();
+        if (move < 0)
+        {
+            transform.localScale = new Vector3(-0.62157023f, 0.627785861f, 0.62157023f);
+        }
+        else if (move > 0)
+        {
+            transform.localScale = new Vector3(0.62157023f, 0.627785861f, 0.62157023f);
+        }
     }
     void FixedUpdate()
     {

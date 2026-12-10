@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -18,6 +19,7 @@ public class deathzone : MonoBehaviour
     {
         if(other.CompareTag("Player"))
         {
+            Debug.Log("12243532");
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }

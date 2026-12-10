@@ -12,15 +12,12 @@ public class player1movement : MonoBehaviour
     public Rigidbody2D player2;
     public bool canPull = false;
     public CircleCollider2D pullRange;
-    public BoxCollider2D body1;
-    public BoxCollider2D body2;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
         rb = GetComponent<Rigidbody2D>();
         pullRange.enabled = false;
-        Physics2D.IgnoreCollision(body1, body2);
     }
 
     // Update is called once per frame
@@ -33,7 +30,16 @@ public class player1movement : MonoBehaviour
         public void OnMove(InputValue input)
     {
         move = input.Get<float>();
+        if (move < 0)
+        {
+            transform.localScale = new Vector3(-0.62157023f, 0.627785861f, 0.62157023f);
+        }
+        else if (move > 0)
+        {
+            transform.localScale = new Vector3(0.62157023f, 0.627785861f, 0.62157023f);
+        }
     }
+
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(move * moveSpeed, rb.linearVelocity.y);
