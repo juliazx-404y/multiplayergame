@@ -18,11 +18,15 @@ public class camerafollow : MonoBehaviour
     {
         Vector3 middle = (player1.position + player2.position) / 2f;
         //first floor
-        float floorY = -10.95f;
+        floorY = -10.95f;
        
         if (player1.position.y > 5.3f && player2.position.y > 5.3f)
         {
             floorY = 10.72f;
+        }
+        if (player1.position.y > 16f && player2.position.y > 16f)
+        {
+            floorY = 21.6f;
         }
 
         if (player1.position.y > -5.3f && player2.position.y > -5.3f && player1.position.y <5.3f && player2.position.y <5.3f)

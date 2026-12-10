@@ -16,7 +16,7 @@ public class fall : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.name == "player1"||other.name =="player2")
+        if (other.name == "player1"||other.name =="player2"&&!other.isTrigger)
         {
             fan.gravityScale = 1f;
         }
