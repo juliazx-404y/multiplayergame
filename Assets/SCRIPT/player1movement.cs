@@ -12,6 +12,7 @@ public class player1movement : MonoBehaviour
     public Rigidbody2D player2;
     public bool canPull = false;
     public CircleCollider2D pullRange;
+    bool isGrounded = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,11 +50,29 @@ public class player1movement : MonoBehaviour
     public void OnJump(InputValue input)
     {
         float jumpStatus = input.Get<float>();
-        if(jumpStatus > float.Epsilon)
+
+        if (jumpStatus > float.Epsilon && isGrounded)
         {
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            isGrounded = false;
         }
     }
+    void OnCollisionStay2D(Collision2D other)
+    {
+        foreach (ContactPoint2D contact in other.contacts)
+        {
+            if (contact.normal.y > 0.5f && rb.linearVelocity.y <= 0.1f)
+            {
+                isGrounded = true;
+            }
+        }
+    }
+
+    void OnCollisionExit2D(Collision2D other)
+    {
+        isGrounded = false;
+    }
+
     void OnTriggerStay2D(Collider2D other)
     {
         if(other.attachedRigidbody == player2)

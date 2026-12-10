@@ -3,22 +3,38 @@ using UnityEngine;
 public class teleport1 : MonoBehaviour
 {
     public camerafollow cam;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public BoxCollider2D body1;
+    public BoxCollider2D body2;
+
+    bool inside1 = false;
+    bool inside2 = false;
+
     void OnTriggerEnter2D(Collider2D other)
     {
-        other.transform.position = new Vector3(-43.1f, 8.6f, 0f);
-        cam.floorY = 10.72f;
+        if (other == body1)
+            inside1 = true;
+
+        if (other == body2)
+            inside2 = true;
+
+        if (inside1 && inside2)
+        {
+            body1.attachedRigidbody.position = new Vector2(-43.1f, 8.6f);
+            body2.attachedRigidbody.position = new Vector2(-42.1f, 8.6f);
+
+            cam.floorY = 10.72f;
+
+            inside1 = false;
+            inside2 = false;
+        }
     }
 
-        void Start()
-        {
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other == body1)
+            inside1 = false;
 
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
-    
+        if (other == body2)
+            inside2 = false;
+    }
 }
