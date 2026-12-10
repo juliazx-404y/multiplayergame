@@ -8,7 +8,6 @@ public class player1movement : MonoBehaviour
     public float jumpForce = 7f;
     private Rigidbody2D rb;
     private float move;
-    private int jumpCount = 0;
     public Rigidbody2D player2;
     public bool canPull = false;
     public CircleCollider2D pullRange;

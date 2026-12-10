@@ -39,8 +39,6 @@ public class teleport2 : MonoBehaviour
     public Transform cameraEndPoint;
     public float endDelay = 3f;
 
-    bool ending = false;
-
     public TextMeshProUGUI textPrefab;
     public RectTransform textParent;
 
