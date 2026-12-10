@@ -11,7 +11,7 @@ public class player2movement : MonoBehaviour
     private float move;
     private int jumpCount = 0;
     public Rigidbody2D player1;
-    public BoxCollider2D pullRange;
+    public CircleCollider2D pullRange;
     public bool canPull = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
