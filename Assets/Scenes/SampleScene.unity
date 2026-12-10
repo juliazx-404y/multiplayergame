@@ -1008,7 +1008,11 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
+<<<<<<< HEAD
   m_Offset: {x: -0.057254076, y: 0.549513}
+=======
+  m_Offset: {x: 0, y: 0.19}
+>>>>>>> c05adb290b76c1b42f5e483ac0352b38d137e3a8
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -1018,7 +1022,11 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
+<<<<<<< HEAD
   m_Size: {x: 2.412345, y: 3.067394}
+=======
+  m_Size: {x: 1.45, y: 3.76}
+>>>>>>> c05adb290b76c1b42f5e483ac0352b38d137e3a8
   m_EdgeRadius: 0
 --- !u!114 &634461129
 MonoBehaviour:
@@ -1091,8 +1099,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::player2movement
   moveSpeed: 5
   jumpForce: 7
+<<<<<<< HEAD
   player1: {fileID: 1204964262}
   pullRange: {fileID: 634461135}
+=======
+  player1: {fileID: 0}
+  pullRange: {fileID: 0}
+>>>>>>> c05adb290b76c1b42f5e483ac0352b38d137e3a8
   canPull: 0
 --- !u!212 &634461132
 SpriteRenderer:
@@ -1141,7 +1154,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 8c8f3329ee481974e89d24f9630c6bcb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2094,8 +2107,8 @@ GameObject:
   - component: {fileID: 1204964262}
   - component: {fileID: 1204964261}
   - component: {fileID: 1204964263}
-  - component: {fileID: 1204964264}
   - component: {fileID: 1204964265}
+  - component: {fileID: 1204964266}
   m_Layer: 0
   m_Name: player1
   m_TagString: Untagged
@@ -2194,9 +2207,15 @@ MonoBehaviour:
   jumpForce: 7
   player2: {fileID: 634461130}
   canPull: 0
+<<<<<<< HEAD
   pullRange: {fileID: 1204964264}
   body1: {fileID: 1204964263}
   body2: {fileID: 634461128}
+=======
+  pullRange: {fileID: 0}
+  body1: {fileID: 0}
+  body2: {fileID: 0}
+>>>>>>> c05adb290b76c1b42f5e483ac0352b38d137e3a8
 --- !u!114 &1204964261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2288,7 +2307,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.03234458, y: 0.45439196}
+  m_Offset: {x: 0, y: 0.18}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2298,10 +2317,32 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.177453, y: 3.3088264}
+  m_Size: {x: 1.45, y: 3.76}
   m_EdgeRadius: 0
---- !u!61 &1204964264
-BoxCollider2D:
+--- !u!95 &1204964265
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1204964257}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7447e5f33c1b0cf42be0f90e150d5ca3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!58 &1204964266
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2334,7 +2375,8 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.081843674, y: -1.2631593}
+<<<<<<< HEAD
+  m_Offset: {x: 0.15210527, y: -1.2631593}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2344,7 +2386,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.448361, y: 3.4999404}
+  m_Size: {x: 3.1392117, y: 3.4999404}
   m_EdgeRadius: 0
 --- !u!95 &1204964265
 Animator:
@@ -2507,6 +2549,10 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+=======
+  m_Offset: {x: 0, y: -1.4}
+  m_Radius: 3.45
+>>>>>>> c05adb290b76c1b42f5e483ac0352b38d137e3a8
 --- !u!1 &1341890232
 GameObject:
   m_ObjectHideFlags: 0
@@ -2517,7 +2563,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1341890235}
   - component: {fileID: 1341890234}
-  - component: {fileID: 1341890233}
+  - component: {fileID: 1341890236}
   m_Layer: 0
   m_Name: table
   m_TagString: Untagged
@@ -2525,6 +2571,7 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+<<<<<<< HEAD
 --- !u!61 &1341890233
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2571,6 +2618,8 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.4495735, y: 2.529245}
   m_EdgeRadius: 0
+=======
+>>>>>>> c05adb290b76c1b42f5e483ac0352b38d137e3a8
 --- !u!212 &1341890234
 SpriteRenderer:
   serializedVersion: 3
@@ -2646,6 +2695,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!60 &1341890236
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1341890232}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.31, y: 2.53}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -1.2190754, y: 1.130526}
+      - {x: -1.6537578, y: 0.59829915}
+      - {x: -1.5039384, y: -1.2110758}
+      - {x: 1.503346, y: -1.2171425}
+      - {x: 1.6552376, y: 0.6028831}
+      - {x: 1.2213874, y: 1.1311741}
+  m_UseDelaunayMesh: 1
 --- !u!1 &1418335676
 GameObject:
   m_ObjectHideFlags: 0
